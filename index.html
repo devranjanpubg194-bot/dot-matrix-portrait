@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>LED Dot Matrix Portrait</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="stage" id="stage">
+    <!-- Hidden source video used strictly for frame sampling -->
+    <video
+      id="sourceVideo"
+      src="assets/my-video.mp4.mov"
+      playsinline
+      muted
+      loop
+      preload="auto"
+      crossorigin="anonymous"
+    ></video>
+
+    <!-- Primary LED Dot Matrix display -->
+    <canvas id="ledCanvas" aria-label="LED Dot Matrix Portrait"></canvas>
+
+    <!-- Error / Fallback Overlay -->
+    <div id="statusOverlay" class="status-overlay hidden">
+      <p id="statusText">Video failed to load.</p>
+      <label class="file-btn">
+        Choose Video File
+        <input type="file" id="videoUpload" accept="video/mp4,video/quicktime,video/*" hidden />
+      </label>
+    </div>
+
+    <!-- Minimal floating controls -->
+    <div class="controls-wrapper" id="controlsWrapper">
+      <div class="controls-bar">
+        <button id="playPauseBtn" class="icon-btn" title="Play / Pause" aria-label="Play or Pause">
+          <svg id="playIcon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" class="hidden">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+          <svg id="pauseIcon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+          </svg>
+        </button>
+
+        <button id="replayBtn" class="icon-btn" title="Replay" aria-label="Replay">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+        </button>
+
+        <button id="settingsBtn" class="icon-btn" title="Settings" aria-label="Toggle Settings">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="6" x2="20" y2="6" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="18" x2="20" y2="18" />
+            <circle cx="9" cy="6" r="2" fill="#000" />
+            <circle cx="15" cy="12" r="2" fill="#000" />
+            <circle cx="10" cy="18" r="2" fill="#000" />
+          </svg>
+        </button>
+
+        <button id="fullscreenBtn" class="icon-btn" title="Fullscreen" aria-label="Toggle Fullscreen">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+            <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+            <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+            <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Adjustable LED Parameters -->
+      <div class="settings-panel hidden" id="settingsPanel">
+        <div class="control-row">
+          <label for="brightness">Brightness <span id="brightnessVal">1.15</span></label>
+          <input type="range" id="brightness" min="0.5" max="2.0" step="0.05" value="1.15" />
+        </div>
+
+        <div class="control-row">
+          <label for="dotSize">Dot Size <span id="dotSizeVal">0.90</span></label>
+          <input type="range" id="dotSize" min="0.4" max="1.4" step="0.05" value="0.90" />
+        </div>
+
+        <div class="control-row">
+          <label for="dotSpacing">Dot Spacing <span id="dotSpacingVal">8px</span></label>
+          <input type="range" id="dotSpacing" min="4" max="18" step="1" value="8" />
+        </div>
+
+        <div class="control-row">
+          <label for="speed">Speed <span id="speedVal">1.0x</span></label>
+          <input type="range" id="speed" min="0.25" max="2.0" step="0.05" value="1.0" />
+        </div>
+
+        <div class="control-row file-row">
+          <label class="file-btn compact">
+            Replace Video
+            <input type="file" id="videoUploadInline" accept="video/mp4,video/quicktime,video/*" hidden />
+          </label>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
